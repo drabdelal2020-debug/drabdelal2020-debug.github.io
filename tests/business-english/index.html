@@ -118,7 +118,7 @@ async function send(){
   try{for(const x of S.log.filter(x=>x.sent===false)){
     const d={name:x.name,job:x.job,test:x.test,listening:x.sk[0],reading:x.sk[1],writing:x.sk[2],speaking:x.sk[3],level:x.overall,date:x.date};
     // A private Jotform inbox. The browser may not read the answer, so "sent" means that the request reached the server
-    const b=new URLSearchParams({formID:FORM,simple_spc:FORM+'-'+FORM,website:''});FIELDS.forEach((f,i)=>b.set(`q${i+2}_textbox${i}`,d[f]));
+    const b=new URLSearchParams({formID:FORM,simple_spc:FORM+'-'+FORM,website:''});FIELDS.forEach((f,i)=>b.set(`q${i+2}_q${i+2}_textbox${i}`,d[f]));
     await fetch('https://submit.jotform.com/submit/'+FORM,{method:'POST',mode:'no-cors',body:b});x.sent=true;save()}}catch{}
   sending=false;sentLine()}
 function sentLine(){const e=$('#sent');if(!e)return;const x=S.log[S.log.length-1],ok=x&&x.sent!==false;e.className='say '+(ok?'ok':'no');e.textContent=ok?'Sent to the Training Department.':'Not sent yet. Check the internet, then tap “Send again”.';$('#again').hidden=ok}
